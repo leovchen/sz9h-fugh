@@ -23,7 +23,7 @@ var ALL=[];
 var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
-var ASSET_V='20261208s';
+var ASSET_V='20261208w';
 var LS='sz9h_mat', LSS='sz9h_mat_sess', LSR='sz9h_mat_res';
 
 /* ===================== 2 数据懒加载 =====================
@@ -408,6 +408,16 @@ function renderRanks(){
   }).join('');
 }
 
+
+/* 数据里的图片只存文件名（如 b6572.webp），站点图片都在 images/ 下，
+   必须统一加前缀，否则 <img src="xxx.webp"> 会 404 变破图。 */
+function imgSrc(u){
+  if(!u) return '';
+  if(/^(https?:|data:|\/)/.test(u)) return u;
+  if(u.indexOf('images/')===0) return u;
+  return 'images/'+u.split('/').pop();
+}
+
 function renderHbPreview(){
   var box=$('hbPreview'); if(!box) return;
   var arr=MG.hb||[];
@@ -455,7 +465,7 @@ function cardHTML(q, opt){
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+u+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+imgSrc(u)+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){
@@ -485,7 +495,7 @@ function cardHTML(q, opt){
   var rest=(q.imgs||[]).filter(function(u){ return !used[u] && !used[u.replace(/^images\//,'')]; });
   if(rest.length){
     h+='<div class="qimgs">'+rest.map(function(u){
-      return '<img src="'+u+'" alt="题目配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+      return '<img src="'+imgSrc(u)+'" alt="题目配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
     }).join('')+'</div>';
   }
 
