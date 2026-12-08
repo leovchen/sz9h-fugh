@@ -23,7 +23,7 @@ var ALL=[];
 var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
-var ASSET_V='20261208w';
+var ASSET_V='20261208y';
 var LS='sz9h_mat', LSS='sz9h_mat_sess', LSR='sz9h_mat_res';
 
 /* ===================== 2 数据懒加载 =====================
@@ -448,24 +448,45 @@ function cardHTML(q, opt){
   h+='<span class="qid" onclick="copyQid(\''+esc(q.qid)+'\',this)" title="点击复制 QID">'+esc(q.qid)+'</span>';
   h+='</div>';
 
-  if(q.stem) h+='<div class="mstem">'+paragraphs(q.stem)+'</div>';
+  // 题干只是「阅读材料，回答问题」这类空壳时不单独显示：
+  // 这句话已在材料首段里，重复出现一次很像 bug。
+  var stemTxt=(q.stem||'').trim();
+  var bareStem=/^[\s（(]*$/.test(stemTxt.replace(/阅读|读|下列|以下|材料|并|结合所学|知识|回答|完成|探究|分析|简述|问题|要求|各题|[，,、。.！!？?]/g,''));
+  if(stemTxt && !bareStem) h+='<div class="mstem">'+paragraphs(stemTxt)+'</div>';
 
   var srcLabel=esc((q.paper||'本题')+' 第'+(q.num||'')+'题');
   function tblHTML(t){
-    return String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    var s=String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    // 原始 HTML 的 <table> 没有 class，而边框样式挂在 .passage-table 上，
+    // 不补 class 就只剩背景色块、看不到网格线。同时兜底内联 border-collapse。
+    if(!/class\s*=/.test(s.slice(0, s.indexOf('>')+1))){
+      s=s.replace(/<table/i, '<table class="passage-table"');
+    } else {
+      s=s.replace(/<table([^>]*)class="([^"]*)"/i, function(_,a,c){
+        return c.indexOf('passage-table')>=0 ? _ : '<table'+a+'class="'+c+' passage-table"';
+      });
+    }
+    return s;
   }
 
   var renderedTbl={}, renderedTblKeys=[];
+  var mi=0;
   (q.mats||[]).forEach(function(m,i){
     var hasText=!!(m.text||'').trim();
     var hasImg=m.imgs&&m.imgs.length;
     var hasTbl=m.tables&&m.tables.length;
     if(!hasText && !hasImg && !hasTbl) return;
-    h+='<div class="mat"><span class="mtag">材料'+matsNum(i)+'</span>';
+    // 导语段（「XX。阅读材料，回答问题」）不是材料，不编号；
+    // matsNum(k) 取 cn[k]，所以 k 从 0 开始 → 第 1 段是「材料一」。
+    // 必须先取号再自增，否则首段变成「材料二」（差一）。
+    var isIntro = !!m.intro;
+    var seq = isIntro ? -1 : mi++;
+    h+='<div class="mat'+(isIntro?' intro':'')+'">'+
+       (isIntro?'':'<span class="mtag">材料'+matsNum(seq)+'</span>');
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+imgSrc(u)+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+imgSrc(u)+'" alt="材料'+(isIntro?'':matsNum(seq))+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){

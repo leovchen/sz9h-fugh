@@ -651,8 +651,12 @@ footer b{color:var(--ink2)}
 /* 表格 */
 .passage-table{border-collapse:collapse;margin:12px auto;font-size:13.5px;max-width:100%;
   font-family:var(--sans);background:#fff}
-.passage-table td,.passage-table th{border:1px solid var(--line2);padding:9px 12px;
+/* 原用 --line2(#d0c6ac) 太浅，截图上几乎看不见网格线；改用实色边线并略加深 */
+.passage-table td,.passage-table th{border:1px solid #b9ae93;padding:9px 12px;
   line-height:1.7;vertical-align:top;word-break:break-word}
+/* rowspan 合并单元格是表格的骨架，必须有更明显的左/上边框 */
+.passage-table td[rowspan]{border-right:1px solid #b9ae93;background:#faf6ea;
+  font-weight:600;text-align:center;vertical-align:middle}
 .passage-table td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
 .tblwrap{overflow-x:auto;margin:12px 0}
 
@@ -980,8 +984,12 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 /* 表格 */
 .passage-table{border-collapse:collapse;margin:12px auto;font-size:13.5px;max-width:100%;
   font-family:var(--sans);background:#fff}
-.passage-table td,.passage-table th{border:1px solid var(--line2);padding:9px 12px;
+/* 原用 --line2(#d0c6ac) 太浅，截图上几乎看不见网格线；改用实色边线并略加深 */
+.passage-table td,.passage-table th{border:1px solid #b9ae93;padding:9px 12px;
   line-height:1.7;vertical-align:top;word-break:break-word}
+/* rowspan 合并单元格是表格的骨架，必须有更明显的左/上边框 */
+.passage-table td[rowspan]{border-right:1px solid #b9ae93;background:#faf6ea;
+  font-weight:600;text-align:center;vertical-align:middle}
 .passage-table td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
 .tblwrap{overflow-x:auto;margin:12px 0}
 
@@ -2036,13 +2044,13 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 
 
 <!-- 首屏只加载 11KB 聚合数据；题库分片与手册正文按需拉取 -->
-<script src="data/mmeta.js?v=20261208w"></script>
-<script src="data/mlesson.js?v=20261208w"></script>
-<script src="data/magg.js?v=20261208w"></script>
+<script src="data/mmeta.js?v=20261208y"></script>
+<script src="data/mlesson.js?v=20261208y"></script>
+<script src="data/magg.js?v=20261208y"></script>
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
-<script defer src="data/mindex.js?v=20261208w"></script>
-<script src="app.js?v=20261208w"></script>
+<script defer src="data/mindex.js?v=20261208y"></script>
+<script src="app.js?v=20261208y"></script>
 
 <!-- 题库载入遮罩 -->
 <div class="loading" id="loading">
