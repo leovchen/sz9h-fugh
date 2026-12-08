@@ -23,7 +23,7 @@ var ALL=[];
 var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
-var ASSET_V='20261208g';
+var ASSET_V='20261208s';
 var LS='sz9h_mat', LSS='sz9h_mat_sess', LSR='sz9h_mat_res';
 
 /* ===================== 2 数据懒加载 =====================
@@ -350,10 +350,12 @@ function renderHome(){
   set('m2n', g.groups+' 组');
   set('m3q', g.hotGroups+' 组');
   set('m4n', ((g.stage&&g.stage['期末'])||0)+' 组');
-  set('m5n', (g.schoolAll||[]).length+' 所');
+  var _sz=(g.szSchools||[]).filter(function(x){
+    return !/统考$/.test(x.n) && !/联考$/.test(x.n); });
+  set('m5n', (_sz.length||(g.schoolAll||[]).length)+' 所');
   set('m6n', g.groups+' 组');
   set('m7n', Object.keys(mark).length+' 组');
-  set('m8n', (g.cities||[]).length+' 市');
+  set('m8n', (g.extCities||(g.cities||[]).length)+' 市');
   set('m8q', g.extGroups+' 组');
 
   renderSchoolGrid();
@@ -364,7 +366,8 @@ function renderHome(){
 
 function renderSchoolGrid(){
   var box=$('schoolGrid'); if(!box) return;
-  var arr=(MG.schools||[]);
+  var arr=(MG.szSchools||MG.schools||[]).filter(function(x){
+    return !/统考$/.test(x.n) && !/联考$/.test(x.n); });
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无学校信息。</div>'; return; }
   box.innerHTML=arr.map(function(x){
     return '<button class="tile" onclick="startSchool(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
@@ -1424,17 +1427,27 @@ function showUnit(u,node){
 function openSchoolList(){ go('schools'); }
 function renderSchools(){
   var box=$('schoolAll'); if(!box) return;
-  var sch=MG.schoolAll||[], dist=MG.districts||[];
+  /* 名校页只看深圳：schoolAll 含外校，直接渲染会把佛山、广州的学校排进「深圳名校」。
+     学校卷 / 区统考 / 市统考与联考 三类分开列。 */
+  var all=(MG.szSchools||MG.schoolAll||[]);
+  var isDist=function(n){ return /统考$/.test(n)&&/区/.test(n); };
+  var isCity=function(n){ return /统考$/.test(n)&&! /区/.test(n); };
+  var isJoint=function(n){ return /联考$/.test(n); };
+  var sch=all.filter(function(x){ return !isDist(x.n)&&!isCity(x.n)&&!isJoint(x.n); });
+  var dist=all.filter(function(x){ return isDist(x.n); });
+  var rest=all.filter(function(x){ return isCity(x.n)||isJoint(x.n); });
+  var sum=function(a){ return a.reduce(function(t,x){return t+x.c;},0); };
   function mk(arr){
     return arr.map(function(x){
       return '<button class="mode mini" onclick="startSchool(\''+esc(x.n).replace(/'/g,"\\'")+'\')">'+
         '<h3>'+esc(x.n)+'</h3><div class="mt"><i>'+x.c+' 组</i></div></button>';
     }).join('');
   }
-  if($('schoolTotal')) $('schoolTotal').textContent=sch.length+' 所 · '+dist.length+' 个区统考 · '+MG.groups+' 组';
+  if($('schoolTotal')) $('schoolTotal').textContent=sch.length+' 所 · '+sum(sch)+' 组';
   var h='';
-  if(sch.length)  h+='<div class="sh" style="margin:6px 0 12px"><h2 style="font-size:16px">学校卷</h2><span class="rt">'+sch.length+' 所</span></div><div class="g3">'+mk(sch)+'</div>';
-  if(dist.length) h+='<div class="sh" style="margin:26px 0 12px"><h2 style="font-size:16px">区统考 / 市级模拟卷</h2><span class="rt">'+dist.length+' 个</span></div><div class="g3">'+mk(dist)+'</div>';
+  if(sch.length)  h+='<div class="sh" style="margin:6px 0 12px"><h2 style="font-size:16px">学校卷</h2><span class="rt">'+sch.length+' 所 · '+sum(sch)+' 组</span></div><div class="g3">'+mk(sch)+'</div>';
+  if(dist.length) h+='<div class="sh" style="margin:26px 0 12px"><h2 style="font-size:16px">区统考卷</h2><span class="rt">'+dist.length+' 个 · '+sum(dist)+' 组</span></div><div class="g3">'+mk(dist)+'</div>';
+  if(rest.length) h+='<div class="sh" style="margin:26px 0 12px"><h2 style="font-size:16px">市统考与多校联考</h2><span class="rt">'+rest.length+' 类 · '+sum(rest)+' 组</span></div><div class="g3">'+mk(rest)+'</div>';
   box.innerHTML=h||'<div class="noimg">暂无学校信息。</div>';
 }
 

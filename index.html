@@ -1585,14 +1585,14 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       <button class="mode" onclick="openSchoolList()">
         <span class="ser">05</span><span class="idx">名校加持</span>
         <h3>名校真题</h3>
-        <p>只看深圳名校校卷：实验、深中、高级、宝中、百合外国语……</p>
+        <p>只看深圳校卷：实验、高级、红岭、翠园、宝安中学、南山外国语……</p>
         <div class="mt"><i id="m5n">0 所</i><i>含区统考</i></div>
         <span class="go">开始练习 →</span>
       </button>
       <button class="mode" onclick="openCityList()">
         <span class="ser">06</span><span class="idx">横向参照</span>
         <h3>外地真题</h3>
-        <p>东莞、广州、汕头、茂名、惠州等 12 个地市的九上卷，对照深圳卷的问法差异。</p>
+        <p>广州、佛山、汕头、茂名等 8 个地市卷，对照深圳卷的问法差异。</p>
         <div class="mt"><i id="m8n">0 市</i><i id="m8q">0 组</i></div>
         <span class="go">开始练习 →</span>
       </button>
@@ -1649,7 +1649,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   </div>
 
   <footer>
-    <b>数据来源</b>：用户本地真题集（2023—2027 学年）。含深圳各区统考与名校校卷的九上卷非选择题共 107 套；另收广东省内 12 个地市对照卷，合计 248 组材料题、899 个小问。<br>
+    <b>数据来源</b>：用户本地真题集（2023—2027 学年）。含深圳各区统考与名校校卷的九上卷非选择题 74 套；另收广东省内 8 个地市对照卷，合计 138 组材料题、423 个小问。<br>
     <b>说明</b>：材料、设问、参考答案与解析均取自原卷解析版，未改写；原卷未附答案的如实标注。<br>
     <b>使用</b>：练习进度、自评与待复习标记保存在本机浏览器，离线可用；清除浏览器数据会重置。
   </footer>
@@ -2036,13 +2036,13 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 
 
 <!-- 首屏只加载 11KB 聚合数据；题库分片与手册正文按需拉取 -->
-<script src="data/mmeta.js"></script>
-<script src="data/mlesson.js"></script>
-<script src="data/magg.js"></script>
+<script src="data/mmeta.js?v=20261208s"></script>
+<script src="data/mlesson.js?v=20261208s"></script>
+<script src="data/magg.js?v=20261208s"></script>
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
-<script defer src="data/mindex.js"></script>
-<script src="app.js"></script>
+<script defer src="data/mindex.js?v=20261208s"></script>
+<script src="app.js?v=20261208s"></script>
 
 <!-- 题库载入遮罩 -->
 <div class="loading" id="loading">
