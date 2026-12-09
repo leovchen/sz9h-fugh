@@ -23,7 +23,7 @@ var ALL=[];
 var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
-var ASSET_V='20261209m';
+var ASSET_V='20261209r';
 var LS='sz9h_mat', LSS='sz9h_mat_sess', LSR='sz9h_mat_res';
 
 /* ===================== 2 数据懒加载 =====================
