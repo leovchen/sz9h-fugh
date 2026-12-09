@@ -23,7 +23,7 @@ var ALL=[];
 var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
-var ASSET_V='20261208y';
+var ASSET_V='20261209m';
 var LS='sz9h_mat', LSS='sz9h_mat_sess', LSR='sz9h_mat_res';
 
 /* ===================== 2 数据懒加载 =====================
@@ -335,13 +335,13 @@ function renderHome(){
     '以 <b>深圳各区统考与名校校卷</b> 为主（'+g.local+' 组），附广东省内 '+g.extCities+' 市对照卷（'+g.extGroups+' 组），共覆盖 <b>'+
     (yrs[0]||'2020')+'—'+(yrs[yrs.length-1]||'2027')+'</b> 学年的<b>全部非选择题</b>：'+
     '材料题、问答题按单元、课时、考点逐题练习，材料、配图、表格完整呈现，参考答案与逐问解析一题不漏；'+
-    '覆盖 2024 版全册 <b>1—22 课</b>。';
+    '已收录 2024 版全册 <b>'+g.lessons+' 课</b>（全册 22 课，其余课时暂无真题）。';
 
   if($('heroStats')) $('heroStats').innerHTML =
     '<div class="st"><div class="n">'+g.groups+'<small>组</small></div><div class="l">材料题</div></div>'+
     '<div class="st"><div class="n">'+g.subs+'<small>问</small></div><div class="l">非选择题设问</div></div>'+
     '<div class="st"><div class="n">'+g.papers+'<small>套</small></div><div class="l">独立试卷</div></div>'+
-    '<div class="st"><div class="n">22<small>课</small></div><div class="l">全册覆盖</div></div>';
+    '<div class="st"><div class="n">'+g.lessons+'<small>课</small></div><div class="l">已收录课时</div></div>';
 
   var mark=loadStore().marks||{};
   function set(id,v){ var e=$(id); if(e) e.textContent=v; }
